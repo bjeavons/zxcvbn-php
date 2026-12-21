@@ -170,6 +170,19 @@ class DictionaryTest extends AbstractMatchTest
         );
     }
 
+    public function testFrequencyListsContainNoBackslashes(): void
+    {
+        $lists = json_decode(file_get_contents(__DIR__ . '/../../src/Matchers/frequency_lists.json'), true);
+
+        foreach ($lists as $name => $words) {
+            $this->assertSame([], array_values(array_filter($words, function ($word) {
+                return strpos($word, '\\') !== false;
+            })), $name);
+        }
+
+        $this->assertContains("pic's", $lists['passwords']);
+    }
+
     public function testUserProvidedInput(): void
     {
         $password = 'foobar';
