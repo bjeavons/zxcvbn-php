@@ -2,6 +2,10 @@ name: CI
 
 on: push
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   all:
     runs-on: ${{ matrix.operating-system }}
@@ -10,7 +14,6 @@ jobs:
         operating-system:
           - ubuntu-latest
           # - windows-latest # Disabled - apparently checkouts have \r\n which breaks phpcs
-          - macos-latest
         php-versions:
           - '7.4'
           - '8.0'
@@ -20,6 +23,9 @@ jobs:
           - '8.4'
           - '8.5'
           - '8.6'
+        include:
+          - operating-system: macos-latest
+            php-versions: '8.6'
     name: PHP ${{ matrix.php-versions }} Test on ${{ matrix.operating-system }}
     steps:
     - name: Checkout
