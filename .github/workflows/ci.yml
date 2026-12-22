@@ -31,7 +31,7 @@ jobs:
         php-version: ${{ matrix.php-versions }}
         extensions: mbstring, intl
         ini-values: post_max_size=256M, short_open_tag=On
-        coverage: xdebug
+        coverage: ${{ matrix.operating-system == 'ubuntu-latest' && matrix.php-versions == '8.5' && 'xdebug' || 'none' }}
 
     - name: Composer Install
       run: composer install --no-progress
@@ -40,7 +40,38 @@ jobs:
       run: ./vendor/bin/phpcs .
 
     - name: Unit tests
+      if: ${{ matrix.operating-system != 'ubuntu-latest' || matrix.php-versions != '8.5' }}
+      run: ./vendor/bin/phpunit --no-coverage
+
+    - name: Unit tests with coverage
+      if: ${{ matrix.operating-system == 'ubuntu-latest' && matrix.php-versions == '8.5' }}
       run: ./vendor/bin/phpunit
+
+    - name: Coverage summary
+      if: ${{ matrix.operating-system == 'ubuntu-latest' && matrix.php-versions == '8.5' }}
+      run: |
+        {
+          echo '## PHPUnit coverage'
+          echo '```text'
+          cat build/coverage.txt
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload HTML coverage report
+      if: ${{ matrix.operating-system == 'ubuntu-latest' && matrix.php-versions == '8.5' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: coverage-html
+        path: build/coverage/
+        if-no-files-found: error
+
+    - name: Publish coverage to Coveralls
+      if: ${{ matrix.operating-system == 'ubuntu-latest' && matrix.php-versions == '8.5' }}
+      uses: coverallsapp/github-action@v2
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        format: clover
+        file: build/logs/clover.xml
 
     - name: PHPStan
       run: ./vendor/bin/phpstan analyze

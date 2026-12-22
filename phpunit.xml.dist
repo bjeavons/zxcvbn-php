@@ -14,16 +14,19 @@
        </testsuite>
     </testsuites>
 
-    <filter>
-      <whitelist processUncoveredFilesFromWhitelist="true">
+    <coverage processUncoveredFiles="true">
+      <include>
         <directory suffix=".php">src</directory>
-      </whitelist>
-    </filter>
+      </include>
+      <report>
+        <html outputDirectory="build/coverage"/>
+        <clover outputFile="build/logs/clover.xml"/>
+        <text outputFile="build/coverage.txt" showUncoveredFiles="true"/>
+      </report>
+    </coverage>
 
     <logging>
-      <log type="coverage-html" target="build/coverage"/>
-      <log type="coverage-clover" target="build/logs/clover.xml"/>
-      <log type="junit" target="build/logs/junit.xml"/>
+      <junit outputFile="build/logs/junit.xml"/>
     </logging>
 
 </phpunit>
