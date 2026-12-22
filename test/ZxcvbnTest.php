@@ -6,6 +6,7 @@ namespace ZxcvbnPhp\Test;
 
 use PHPUnit\Framework\TestCase;
 use ZxcvbnPhp\Matchers\Bruteforce;
+use ZxcvbnPhp\Matchers\DateMatch;
 use ZxcvbnPhp\Matchers\DictionaryMatch;
 use ZxcvbnPhp\Matchers\MatchInterface;
 use ZxcvbnPhp\Zxcvbn;
@@ -71,6 +72,11 @@ class ZxcvbnTest extends TestCase
 
     public function sanityCheckDataProvider()
     {
+        $referenceYear = DateMatch::getReferenceYear();
+        // Keep the date 33 years old so its guess count and crack time stay constant.
+        $dateYear = $referenceYear - 33;
+        $recentYear = $referenceYear - 10;
+
         return [
             ['password', 0, ['dictionary',], 'less than a second', 3],
             ['65432', 0, ['sequence',], 'less than a second', 101],
@@ -80,9 +86,9 @@ class ZxcvbnTest extends TestCase
             ['fortitude22', 2, ['dictionary', 'repeat',], '2 minutes', 1140700],
             ['absoluteadnap', 2, ['dictionary', 'dictionary',], '25 minutes', 15187504],
             ['knifeandspoon', 3, ['dictionary', 'dictionary', 'dictionary'], '1 day', 1108057600],
-            ['h1dden_26191', 3, ['dictionary', 'bruteforce', 'date'], '3 days', 2993690800],
+            ["h1dden_261{$dateYear}", 3, ['dictionary', 'bruteforce', 'date'], '3 days', 2993690800],
             ['4rfv1236yhn!', 4, ['spatial', 'sequence', 'bruteforce'], '1 month', 38980000000],
-            ['BVidSNqe3oXVyE1996', 4, ['bruteforce', 'regex',], 'centuries', 10000000000010000],
+            ["BVidSNqe3oXVyE{$recentYear}", 4, ['bruteforce', 'regex',], 'centuries', 10000000000010000],
         ];
     }
 

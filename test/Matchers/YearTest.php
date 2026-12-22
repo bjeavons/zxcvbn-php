@@ -100,11 +100,11 @@ class YearTest extends AbstractMatchTest
 
     public function testGuessesPast()
     {
-        $token = '1972';
+        $token = (string)(DateMatch::getReferenceYear() - 30);
         $match = new YearMatch($token, 0, 3, $token);
 
         $this->assertSame(
-            (float)(DateMatch::getReferenceYear() - (int)$token),
+            30.0,
             $match->getGuesses(),
             "guesses of |year - REFERENCE_YEAR| for past year matches"
         );
@@ -112,11 +112,11 @@ class YearTest extends AbstractMatchTest
 
     public function testGuessesFuture()
     {
-        $token = '2050';
+        $token = (string)(DateMatch::getReferenceYear() + 30);
         $match = new YearMatch($token, 0, 3, $token);
 
         $this->assertSame(
-            (float)((int)$token - DateMatch::getReferenceYear()),
+            30.0,
             $match->getGuesses(),
             "guesses of |year - REFERENCE_YEAR| for future year matches"
         );
@@ -124,7 +124,7 @@ class YearTest extends AbstractMatchTest
 
     public function testGuessesUnderMinimumYearSpace()
     {
-        $token = '2005';
+        $token = (string)(DateMatch::getReferenceYear() - 10);
         $match = new YearMatch($token, 0, 3, $token);
 
         $this->assertSame(

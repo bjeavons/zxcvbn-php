@@ -248,15 +248,16 @@ class DateTest extends AbstractMatchTest
 
     public function testGuessDistanceFromReferenceYear()
     {
-        $token = '1123';
+        $year = DateMatch::getReferenceYear() - 100;
+        $token = "11{$year}";
         $match = new DateMatch($token, 0, strlen($token) - 1, $token, [
             'separator' => '',
-            'year' => 1923,
+            'year' => $year,
             'month' => 1,
             'day' => 1
         ]);
 
-        $expected = 365.0 * abs(DateMatch::getReferenceYear() - $match->year);
+        $expected = 365.0 * 100;
         $this->assertSame(
             $expected,
             $match->getGuesses(),
@@ -266,10 +267,11 @@ class DateTest extends AbstractMatchTest
 
     public function testGuessMinYearSpace()
     {
-        $token = '112010';
+        $year = DateMatch::getReferenceYear() - 10;
+        $token = "11{$year}";
         $match = new DateMatch($token, 0, strlen($token) - 1, $token, [
             'separator' => '',
-            'year' => 2010,
+            'year' => $year,
             'month' => 1,
             'day' => 1
         ]);
@@ -280,10 +282,11 @@ class DateTest extends AbstractMatchTest
 
     public function testGuessWithSeparator()
     {
-        $token = '1/1/2010';
+        $year = DateMatch::getReferenceYear() - 10;
+        $token = "1/1/{$year}";
         $match = new DateMatch($token, 0, strlen($token) - 1, $token, [
             'separator' => '/',
-            'year' => 2010,
+            'year' => $year,
             'month' => 1,
             'day' => 1
         ]);
