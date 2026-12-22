@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace ZxcvbnPhp\Test\Matchers;
 
-use ReflectionClass;
 use ZxcvbnPhp\Matchers\L33tMatch;
 use ZxcvbnPhp\Matchers\BaseMatch;
 
@@ -16,16 +15,6 @@ class L33tTest extends AbstractMatchTest
         'g' => ['6', '9'],
         'o' => ['0'],
     ];
-
-    // Generally we only need to test the public interface of the matchers, but it can be useful
-    // to occasionally test protected methods to ensure consistency with upstream.
-    protected static function callProtectedMethod(string $name, array $args)
-    {
-        $class = new ReflectionClass('\\ZxcvbnPhp\\Test\\Matchers\\MockL33tMatch');
-        $method = $class->getMethod($name);
-        $method->setAccessible(true);
-        return $method->invokeArgs(null, $args);
-    }
 
     public function testReducesL33tTable(): void
     {
@@ -50,7 +39,7 @@ class L33tTest extends AbstractMatchTest
         foreach ($cases as $pw => $expected) {
             $this->assertSame(
                 $expected,
-                static::callProtectedMethod('getL33tSubtable', [$pw]),
+                MockL33tMatch::getL33tSubtable((string)$pw),
                 "reduces l33t table to only the substitutions that a password might be employing"
             );
         }
@@ -78,7 +67,7 @@ class L33tTest extends AbstractMatchTest
         foreach ($cases as $case) {
             $this->assertSame(
                 $case[1],
-                static::callProtectedMethod('getL33tSubstitutions', [$case[0]]),
+                MockL33tMatch::getL33tSubstitutions($case[0]),
                 "enumerates the different sets of l33t substitutions a password might be using"
             );
         }
@@ -326,14 +315,11 @@ class L33tTest extends AbstractMatchTest
     public function testCapitalisationNotAffectingL33t(): void
     {
         $token = 'Aa44aA';
-        $match = new L33tMatch($token, 0, strlen($token) - 1, $token, ['rank' => 1, 'sub' => ['4' => 'a']]);
+        $match = new MockL33tMatch($token, 0, strlen($token) - 1, $token, ['rank' => 1, 'sub' => ['4' => 'a']]);
         // binom(6, 2) + binom(6, 1)
         $expected = 15.0 + 6;
 
-        $class = new ReflectionClass(L33tMatch::class);
-        $method = $class->getMethod('getL33tVariations');
-        $method->setAccessible(true);
-        $actual = $method->invoke($match);
+        $actual = $match->getL33tVariations();
 
         $this->assertSame($expected, $actual, "capitalization doesn't affect extra l33t guesses calc");
     }

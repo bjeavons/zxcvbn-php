@@ -40,7 +40,7 @@ class BruteforceTest extends AbstractMatchTest
     {
         $token = str_repeat('a', 1000);
         $match = new Bruteforce($token, 0, 999, $token);
-        $this->assertNotEquals(INF, $match->getGuesses(), "long string doesn't return infinite guesses");
+        $this->assertFinite($match->getGuesses(), "long string doesn't return infinite guesses");
     }
 
     public function testGuessesMultibyteCharacter()

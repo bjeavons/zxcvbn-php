@@ -8,6 +8,21 @@ use ZxcvbnPhp\Matchers\L33tMatch;
 
 class MockL33tMatch extends L33tMatch
 {
+    public static function getL33tSubtable(string $password): array
+    {
+        return parent::getL33tSubtable($password);
+    }
+
+    public static function getL33tSubstitutions(array $subtable): array
+    {
+        return parent::getL33tSubstitutions($subtable);
+    }
+
+    public function getL33tVariations(): float
+    {
+        return parent::getL33tVariations();
+    }
+
     protected static function getRankedDictionaries(): array
     {
         return [
