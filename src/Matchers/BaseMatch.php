@@ -107,7 +107,7 @@ abstract class BaseMatch implements MatchInterface
                 ];
             }
             $groups[] = $captures;
-            $offset += mb_strlen($match) - 1;
+            $offset = $matchBegin + mb_strlen($match);
         }
         return $groups;
     }
