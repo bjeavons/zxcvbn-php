@@ -76,6 +76,7 @@ class ZxcvbnTest extends TestCase
         // Keep the date 33 years old so its guess count and crack time stay constant.
         $dateYear = $referenceYear - 33;
         $recentYear = $referenceYear - 10;
+        $oldYear = $referenceYear - 39;
 
         return [
             ['password', 0, ['dictionary',], 'less than a second', 3],
@@ -86,6 +87,7 @@ class ZxcvbnTest extends TestCase
             ['fortitude22', 2, ['dictionary', 'repeat',], '2 minutes', 1140700],
             ['absoluteadnap', 2, ['dictionary', 'dictionary',], '25 minutes', 15187504],
             ['knifeandspoon', 3, ['dictionary', 'dictionary', 'dictionary'], '1 day', 1108057600],
+            ["Anna{$oldYear}Ben{$oldYear}", 3, ['dictionary', 'dictionary', 'regex',], '4 days', 3302412400],
             ["h1dden_261{$dateYear}", 3, ['dictionary', 'bruteforce', 'date'], '3 days', 2993690800],
             ['4rfv1236yhn!', 4, ['spatial', 'sequence', 'bruteforce'], '1 month', 38980000000],
             ["BVidSNqe3oXVyE{$recentYear}", 4, ['bruteforce', 'regex',], 'centuries', 10000000000010000],

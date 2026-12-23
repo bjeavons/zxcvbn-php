@@ -122,6 +122,19 @@ class YearTest extends AbstractMatchTest
         );
     }
 
+    public function testMatchesRepeatedYearAtEachPosition()
+    {
+        $password = 'Anna1987Ben1987';
+        $this->checkMatches(
+            "matches the same year at each place it occurs",
+            YearMatch::match($password),
+            'regex',
+            ['1987', '1987'],
+            [[4, 7], [11, 14]],
+            []
+        );
+    }
+
     public function testGuessesUnderMinimumYearSpace()
     {
         $token = (string)(DateMatch::getReferenceYear() - 10);
