@@ -54,7 +54,8 @@ class DictionaryMatch extends BaseMatch
 
         if (!empty($userInputs)) {
             $dicts['user_inputs'] = [];
-            foreach ($userInputs as $rank => $input) {
+            // rank by position in the list, whatever the array keys are
+            foreach (array_values($userInputs) as $rank => $input) {
                 $input_lower = mb_strtolower($input);
                 $dicts['user_inputs'][$input_lower] = $rank + 1; // rank starts at 1, not 0
             }

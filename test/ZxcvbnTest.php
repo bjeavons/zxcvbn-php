@@ -158,6 +158,31 @@ class ZxcvbnTest extends TestCase
         $this->assertEqualsWithDelta(40001, $result['guesses'], 1.0, "zxcvbn result has correct guesses");
     }
 
+    public function userInputArrayProvider(): array
+    {
+        return [
+            'string keys' => [['email' => 'jane@example.com', 'username' => 'pjndwqbg']],
+            'database ids as keys' => [[4711 => 'jane@example.com', 98765 => 'pjndwqbg']],
+            'null, nested array and object' => [[null, ['x'], new \stdClass(), 'jane@example.com', 'pjndwqbg']],
+        ];
+    }
+
+    /**
+     * The rank of a user input is its position among the usable values, the array keys do not matter.
+     *
+     * @dataProvider userInputArrayProvider
+     * @param array $userInputs
+     */
+    public function testUserInputsAreRankedByPosition(array $userInputs): void
+    {
+        $result = $this->zxcvbn->passwordStrength('pjndwqbg', $userInputs);
+
+        $this->assertCount(1, $result['sequence']);
+        $this->assertInstanceOf(DictionaryMatch::class, $result['sequence'][0], "user input match is correct class");
+        $this->assertSame(2, $result['sequence'][0]->rank, "user input match has correct rank");
+        $this->assertSame(0, $result['score'], "zxcvbn result has correct score");
+    }
+
     public function testAddMatcherWillThrowException()
     {
         $this->expectException(\InvalidArgumentException::class);
