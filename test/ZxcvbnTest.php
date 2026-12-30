@@ -9,6 +9,7 @@ use ZxcvbnPhp\Matchers\Bruteforce;
 use ZxcvbnPhp\Matchers\DateMatch;
 use ZxcvbnPhp\Matchers\DictionaryMatch;
 use ZxcvbnPhp\Matchers\MatchInterface;
+use ZxcvbnPhp\Matchers\RepeatMatch;
 use ZxcvbnPhp\Zxcvbn;
 
 class ZxcvbnTest extends TestCase
@@ -141,6 +142,20 @@ class ZxcvbnTest extends TestCase
 
         $this->assertInstanceOf(DictionaryMatch::class, $result['sequence'][0], "user input match is correct class");
         $this->assertSame('المفاتيح', $result['sequence'][0]->token, "user input match has correct token");
+    }
+
+    public function testUserDefinedWordInsideRepeat()
+    {
+        $result = $this->zxcvbn->passwordStrength('pjndwqbg42pjndwqbg42', ['pjndwqbg']);
+
+        $this->assertInstanceOf(RepeatMatch::class, $result['sequence'][0], "repeated password is a repeat match");
+        $this->assertInstanceOf(
+            DictionaryMatch::class,
+            $result['sequence'][0]->baseMatches[0],
+            "user input match in the repeated part is correct class"
+        );
+        $this->assertSame(1, $result['score'], "zxcvbn result has correct score");
+        $this->assertEqualsWithDelta(40001, $result['guesses'], 1.0, "zxcvbn result has correct guesses");
     }
 
     public function testAddMatcherWillThrowException()

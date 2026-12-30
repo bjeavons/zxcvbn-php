@@ -166,6 +166,23 @@ class RepeatTest extends AbstractMatchTest
         );
     }
 
+    public function testBaseGuessesWithUserInput()
+    {
+        $pattern = 'PJnDwqbgPJnDwqbg';
+        $this->checkMatches(
+            'finds user inputs in the base token',
+            RepeatMatch::match($pattern, ['zhwz', 'pjndwqbg']),
+            'repeat',
+            [$pattern],
+            [[0, strlen($pattern) - 1]],
+            [
+                'repeatedChar' => ['PJnDwqbg'],
+                'repeatCount' => [2],
+                'baseGuesses' => [185.0]
+            ]
+        );
+    }
+
     public function testMultibyteRepeat()
     {
         $pattern = '🙂🙂🙂';
