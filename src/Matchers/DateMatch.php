@@ -46,16 +46,16 @@ class DateMatch extends BaseMatch
         ],
     ];
 
-    protected const DATE_NO_SEPARATOR = '/^\d{4,8}$/u';
+    protected const DATE_NO_SEPARATOR = '/^[0-9]{4,8}$/Du';
 
     /**
-     * (\d{1,4})        # day, month, year
-     * ([\s\/\\\\_.-])  # separator
-     * (\d{1,2})        # day, month
-     * \2               # same separator
-     * (\d{1,4})        # day, month, year
+     * ([0-9]{1,4})        # day, month, year
+     * ([\s\/\\\\_.-])     # separator
+     * ([0-9]{1,2})        # day, month
+     * \2                  # same separator
+     * ([0-9]{1,4})        # day, month, year
      */
-    protected const DATE_WITH_SEPARATOR = '/^(\d{1,4})([\s\/\\\\_.-])(\d{1,2})\2(\d{1,4})$/u';
+    protected const DATE_WITH_SEPARATOR = '/^([0-9]{1,4})([\s\/\\\\_.-])([0-9]{1,2})\2([0-9]{1,4})$/Du';
 
     /** @var int The day portion of the date in the token. */
     public $day;

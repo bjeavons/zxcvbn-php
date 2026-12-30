@@ -241,6 +241,24 @@ class DateTest extends AbstractMatchTest
         $this->assertSame((int)date('Y'), DateMatch::getReferenceYear(), "reference year implementation");
     }
 
+    public function testOnlyAsciiDigitsFormADate()
+    {
+        $this->assertEmpty(DateMatch::match("131\u{FF17}31"), "no match on a full-width digit");
+        $this->assertEmpty(DateMatch::match("1/1/9\u{FF17}"), "no match on a full-width digit with separators");
+    }
+
+    public function testNewlineIsNotPartOfADate()
+    {
+        $this->checkMatches(
+            "matches the date before a newline",
+            DateMatch::match("1191\n"),
+            'date',
+            ['1191'],
+            [[0, 3]],
+            []
+        );
+    }
+
     public function testNonDateThatLooksLikeDate()
     {
         $this->assertEmpty(DateMatch::match('30-31-00'), "no match on invalid date");
