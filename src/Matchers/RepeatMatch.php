@@ -60,7 +60,10 @@ class RepeatMatch extends BaseMatch
             $scorer = new Scorer();
             $matcher = new Matcher();
 
-            $baseAnalysis = $scorer->getMostGuessableMatchSequence($repeatedChar, $matcher->getMatches($repeatedChar));
+            $baseAnalysis = $scorer->getMostGuessableMatchSequence(
+                $repeatedChar,
+                $matcher->getMatches($repeatedChar, $userInputs)
+            );
             $baseMatches = $baseAnalysis['sequence'];
             $baseGuesses = $baseAnalysis['guesses'];
 
