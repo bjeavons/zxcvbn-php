@@ -62,6 +62,9 @@ class Zxcvbn
     {
         $timeStart = microtime(true);
 
+        // The matchers need valid UTF-8. Invalid bytes, e.g. of a Latin-1 string, are replaced by "?".
+        $password = mb_scrub($password, 'UTF-8');
+
         // Like upstream, skip values that have no text form, such as null or a nested array.
         $textInputs = array_filter($userInputs, function ($input) {
             return is_scalar($input) || (is_object($input) && method_exists($input, '__toString'));

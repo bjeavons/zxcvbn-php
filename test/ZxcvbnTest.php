@@ -183,6 +183,23 @@ class ZxcvbnTest extends TestCase
         $this->assertSame(0, $result['score'], "zxcvbn result has correct score");
     }
 
+    public function testPasswordWithInvalidUtf8(): void
+    {
+        $result = $this->zxcvbn->passwordStrength("monkey\xE4");
+        $this->assertSame('monkey', $result['sequence'][0]->token, "valid part of the password is matched");
+        $this->assertSame(1, $result['score'], "zxcvbn result has correct score");
+
+        $result = $this->zxcvbn->passwordStrength("\xFF\xFE");
+        $this->assertSame(0, $result['score'], "zxcvbn result has correct score");
+    }
+
+    public function testUserInputWithInvalidUtf8(): void
+    {
+        $result = $this->zxcvbn->passwordStrength("M\xFCllerbqx", ["m\xFCllerbqx"]);
+        $this->assertCount(1, $result['sequence']);
+        $this->assertInstanceOf(DictionaryMatch::class, $result['sequence'][0], "user input match is correct class");
+    }
+
     public function testAddMatcherWillThrowException()
     {
         $this->expectException(\InvalidArgumentException::class);
