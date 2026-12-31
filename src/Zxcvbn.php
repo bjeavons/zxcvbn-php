@@ -62,11 +62,16 @@ class Zxcvbn
     {
         $timeStart = microtime(true);
 
+        // Like upstream, skip values that have no text form, such as null or a nested array.
+        $textInputs = array_filter($userInputs, function ($input) {
+            return is_scalar($input) || (is_object($input) && method_exists($input, '__toString'));
+        });
+
         $sanitizedInputs = array_map(
             function ($input) {
                 return mb_strtolower((string) $input);
             },
-            $userInputs
+            $textInputs
         );
 
         // Get matches for $password.
