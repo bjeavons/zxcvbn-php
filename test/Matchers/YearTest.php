@@ -48,7 +48,8 @@ class YearTest extends AbstractMatchTest
         return [
             ['1420'],
             ['1899'],
-            ['2345']
+            ['2345'],
+            ["19\u{FF11}\u{FF12}"], // full-width digits
         ];
     }
 
